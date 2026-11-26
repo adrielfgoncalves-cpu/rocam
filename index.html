@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Produtividade Operacional</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto 48px auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-emblems {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .emblem-img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--success-border);
+      background: var(--success-bg);
+      color: #15803d;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="date"], input[type="number"], select {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: #fef2f2; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+
+    .grid-fatos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 10px;
+    }
+
+    .fato-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .fato-item.active {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .fato-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.25;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .stepper button {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .stepper button:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stepper input {
+      width: 52px;
+      text-align: center;
+      padding: 5px 4px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      -moz-appearance: textfield;
+    }
+
+    .stepper input::-webkit-outer-spin-button,
+    .stepper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .stepper-wide {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .stepper-wide button {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .stepper-wide button:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stepper-wide input {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 8px 6px;
+      -moz-appearance: textfield;
+    }
+
+    .stepper-wide input::-webkit-outer-spin-button,
+    .stepper-wide input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .extra-fato-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .extra-fato-row input[type="text"] { flex: 1; min-width: 200px; }
+
+    .extra-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e40af;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag button {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .grid-drogas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .field-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .field-box.active {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .field-box label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .input-unit-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .input-unit-group button {
+      width: 34px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .input-unit-group button:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .input-unit-group input {
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px 4px;
+      -moz-appearance: textfield;
+    }
+
+    .input-unit-group input::-webkit-outer-spin-button,
+    .input-unit-group input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-unit-group select {
+      width: 82px;
+      padding: 8px 4px;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+
+    /* Destaques especiais para o Item 5 (Fatos mais expressivos) */
+    .card-expressivo {
+      border-color: #94a3b8;
+      border-top: 4px solid #1e293b;
+    }
+
+    .field-box.mod-armas {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .field-box.mod-armas label { color: #991b1b; font-weight: 700; }
+    .field-box.mod-armas.active {
+      background: #fee2e2;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+    }
+
+    .field-box.mod-municoes {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .field-box.mod-municoes label { color: #92400e; font-weight: 700; }
+    .field-box.mod-municoes.active {
+      background: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
+    }
+
+    .field-box.mod-veiculos {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .field-box.mod-veiculos label { color: #065f46; font-weight: 700; }
+    .field-box.mod-veiculos.active {
+      background: #d1fae5;
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+    }
+
+    .field-box.mod-mandado {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+    }
+    .field-box.mod-mandado label { color: #5b21b6; font-weight: 700; }
+    .field-box.mod-mandado.active {
+      background: #ede9fe;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .preview-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      color: #1e293b;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions-bar .btn { flex: 1; min-width: 200px; padding: 13px 18px; font-size: 0.98rem; }
+
+    /* Tela de Confirmação após Salvar */
+    .saved-screen {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .saved-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid var(--success-border);
+    }
+
+    .saved-screen h2 {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .saved-screen p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .saved-preview {
+      text-align: left;
+      max-width: 640px;
+      margin: 0 auto 18px auto;
+    }
+
+    .history-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .history-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .history-meta strong {
+      color: var(--text);
+    }
+
+    .history-summary {
+      font-size: 0.9rem;
+      margin-top: 4px;
+      color: #334155;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-brand">
+        <div class="header-emblems">
+          <img src="data:image/png;base64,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" alt="Brasão ROCAM" class="emblem-img" />
+          
+        </div>
+        <div>
+          <h1>Registro de Produtividade Operacional</h1>
+          <p>ROCAM Timbó • Lançamento rápido de ocorrências, apreensões e fiscalização</p>
+        </div>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Planilha Google + Backup Local Ativos</span>
+      </div>
+    </header>
+
+    <!-- Tela de Confirmação (oculta inicialmente) -->
+    <div id="savedScreen" class="saved-screen">
+      <div class="saved-icon">✓</div>
+      <h2 id="savedTitle">Registro Enviado para a Planilha!</h2>
+      <p id="savedDesc">Os dados foram enviados para o Google Planilhas e salvos no histórico deste dispositivo.</p>
+      <div class="saved-preview">
+        <div class="preview-box" id="savedSummaryText"></div>
+      </div>
+      <div class="actions-bar" style="max-width:640px; margin:0 auto;">
+        <button type="button" class="btn btn-outline" onclick="copySavedSummary()">Copiar Resumo (WhatsApp)</button>
+        <button type="button" class="btn btn-primary" onclick="showNewForm()">Preencher Novo Registro</button>
+      </div>
+    </div>
+
+    <!-- Formulário Principal -->
+    <form id="prodForm" onsubmit="handleSave(event)">
+      <!-- Data e Total de Ocorrências -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">1. Data da Ocorrência / Turno e Total Atendido</div>
+        </div>
+        <div class="grid-2">
+          <div class="field-box">
+            <label for="dataFato">Data da Ocorrência / Turno</label>
+            <input type="date" id="dataFato" required style="width:100%;" onchange="updatePreview()" />
+          </div>
+          <div class="field-box" data-box-for="totalOcorrenciasQtd">
+            <label for="totalOcorrenciasQtd">Total de Ocorrências Atendidas</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('totalOcorrenciasQtd', -1)">−</button>
+              <input type="number" id="totalOcorrenciasQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('totalOcorrenciasQtd', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fatos Pré-cadastrados -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">2. Fatos Registrados (Quantidade)</div>
+          <span style="font-size:0.8rem; color:var(--muted);">Use + / − ou digite direto</span>
+        </div>
+
+        <div class="grid-fatos" id="fatosGrid">
+          <div class="fato-item" data-fato="Furto">
+            <span class="fato-label">Furto</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Roubo">
+            <span class="fato-label">Roubo</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Tráfico de Drogas">
+            <span class="fato-label">Tráfico de Drogas</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Posse de Drogas">
+            <span class="fato-label">Posse de Drogas</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Porte / Posse de Arma">
+            <span class="fato-label">Porte / Posse de Arma</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Receptação">
+            <span class="fato-label">Receptação</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Ameaça">
+            <span class="fato-label">Ameaça</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Lesão Corporal">
+            <span class="fato-label">Lesão Corporal</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Violência Doméstica">
+            <span class="fato-label">Violência Doméstica</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Perturbação do Sossego">
+            <span class="fato-label">Perturbação do Sossego</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Desacato / Desobediência / Resistência">
+            <span class="fato-label">Desacato / Desobediência / Resistência</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Dano">
+            <span class="fato-label">Dano</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Estelionato">
+            <span class="fato-label">Estelionato</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Vias de Fato">
+            <span class="fato-label">Vias de Fato</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Homicídio / Tentativa">
+            <span class="fato-label">Homicídio / Tentativa</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Permitir/Entregar condução a pessoa não habilitada">
+            <span class="fato-label">Permitir/Entregar condução a pessoa não habilitada</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+          <div class="fato-item" data-fato="Outros Fatos">
+            <span class="fato-label">Outros Fatos</span>
+            <div class="stepper">
+              <button type="button" onclick="stepFato(this, -1)">−</button>
+              <input type="number" min="0" value="0" oninput="onFatoChange(this)" />
+              <button type="button" onclick="stepFato(this, 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fato Extra Personalizado -->
+        <div class="extra-fato-row">
+          <input type="text" id="extraFatoNome" placeholder="Adicionar outro fato específico (ex: Direção Perigosa, Contrabando...)" />
+          <div class="stepper">
+            <button type="button" onclick="stepById('extraFatoQtd', -1, 1)">−</button>
+            <input type="number" id="extraFatoQtd" min="1" value="1" />
+            <button type="button" onclick="stepById('extraFatoQtd', 1, 1)">+</button>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="addExtraFato()">+ Adicionar Fato</button>
+        </div>
+        <div class="extra-tags" id="extraFatosList"></div>
+      </div>
+
+      <!-- Drogas Apreendidas -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">3. Drogas Apreendidas (por Tipo)</div>
+          <span style="font-size:0.8rem; color:var(--muted);">Use + / − ou digite o peso/quantidade</span>
+        </div>
+        <div class="grid-drogas">
+          <div class="field-box" data-box-for="maconhaQtd">
+            <label for="maconhaQtd">Maconha</label>
+            <div class="input-unit-group">
+              <button type="button" onclick="stepById('maconhaQtd', -1)">−</button>
+              <input type="number" id="maconhaQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('maconhaQtd', 1)">+</button>
+              <select id="maconhaUn" onchange="updatePreview()">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="unid.">unid.</option>
+                <option value="porções">porções</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-box" data-box-for="cocainaQtd">
+            <label for="cocainaQtd">Cocaína</label>
+            <div class="input-unit-group">
+              <button type="button" onclick="stepById('cocainaQtd', -1)">−</button>
+              <input type="number" id="cocainaQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('cocainaQtd', 1)">+</button>
+              <select id="cocainaUn" onchange="updatePreview()">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="unid.">unid.</option>
+                <option value="porções">porções</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-box" data-box-for="crackQtd">
+            <label for="crackQtd">Crack</label>
+            <div class="input-unit-group">
+              <button type="button" onclick="stepById('crackQtd', -1)">−</button>
+              <input type="number" id="crackQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('crackQtd', 1)">+</button>
+              <select id="crackUn" onchange="updatePreview()">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="pedras">pedras</option>
+                <option value="unid.">unid.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-box" data-box-for="haxixeQtd">
+            <label for="haxixeQtd">Haxixe</label>
+            <div class="input-unit-group">
+              <button type="button" onclick="stepById('haxixeQtd', -1)">−</button>
+              <input type="number" id="haxixeQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('haxixeQtd', 1)">+</button>
+              <select id="haxixeUn" onchange="updatePreview()">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="unid.">unid.</option>
+                <option value="porções">porções</option>
+                <option value="mL">mL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-box" data-box-for="ecstasyQtd">
+            <label for="ecstasyQtd">Ecstasy</label>
+            <div class="input-unit-group">
+              <button type="button" onclick="stepById('ecstasyQtd', -1)">−</button>
+              <input type="number" id="ecstasyQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('ecstasyQtd', 1)">+</button>
+              <select id="ecstasyUn" onchange="updatePreview()">
+                <option value="comp.">comp.</option>
+                <option value="unid.">unid.</option>
+                <option value="g">g</option>
+                <option value="porções">porções</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-box" data-box-for="outrasDrogasQtd" style="margin-top:12px;">
+          <label>Outras Substâncias (Opcional)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="outrasDrogasNome" placeholder="Ex: Ecstasy, LSD, Lança-perfume..." style="flex:1; min-width:180px;" oninput="updatePreview()" />
+            <div class="input-unit-group" style="width:230px;">
+              <button type="button" onclick="stepById('outrasDrogasQtd', -1)">−</button>
+              <input type="number" id="outrasDrogasQtd" min="0" step="any" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('outrasDrogasQtd', 1)">+</button>
+              <select id="outrasDrogasUn" onchange="updatePreview()">
+                <option value="unid.">unid.</option>
+                <option value="g">g</option>
+                <option value="mL">mL</option>
+                <option value="comp.">comp.</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fiscalização de Trânsito -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">4. Fiscalização de Trânsito</div>
+          <span style="font-size:0.8rem; color:var(--muted);">Use + / − ou digite direto</span>
+        </div>
+        <div class="grid-2">
+          <div class="field-box" data-box-for="aitQtd">
+            <label for="aitQtd">Quantidade de AIT</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('aitQtd', -1)">−</button>
+              <input type="number" id="aitQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('aitQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box" data-box-for="rrdtQtd">
+            <label for="rrdtQtd">Quantidade de RRDT</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('rrdtQtd', -1)">−</button>
+              <input type="number" id="rrdtQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('rrdtQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box" data-box-for="rvcQtd">
+            <label for="rvcQtd">Quantidade de ARVC</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('rvcQtd', -1)">−</button>
+              <input type="number" id="rvcQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('rvcQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box" data-box-for="embriaguezQtd">
+            <label for="embriaguezQtd">Quantidade de Embriaguez/Recusa</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('embriaguezQtd', -1)">−</button>
+              <input type="number" id="embriaguezQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('embriaguezQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box" data-box-for="semCnhQtd">
+            <label for="semCnhQtd">Condutor sem Habilitação</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('semCnhQtd', -1)">−</button>
+              <input type="number" id="semCnhQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('semCnhQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box" data-box-for="cnhSuspensaQtd">
+            <label for="cnhSuspensaQtd">CNH Suspensa ou Cassada</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('cnhSuspensaQtd', -1)">−</button>
+              <input type="number" id="cnhSuspensaQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('cnhSuspensaQtd', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Armamento, Prisões e Recuperações -->
+      <div class="card card-expressivo">
+        <div class="card-header">
+          <div class="card-title">5. Armamento, Prisões e Recuperações</div>
+          <span style="font-size:0.8rem; color:var(--muted);">Use + / − ou digite direto</span>
+        </div>
+        <div class="grid-2">
+          <div class="field-box mod-armas" data-box-for="armasQtd">
+            <label for="armasQtd">Quantidade de Armas</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('armasQtd', -1)">−</button>
+              <input type="number" id="armasQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('armasQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box mod-municoes" data-box-for="municoesQtd">
+            <label for="municoesQtd">Quantidade de Munições</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('municoesQtd', -1)">−</button>
+              <input type="number" id="municoesQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('municoesQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box mod-veiculos" data-box-for="veiculosRecQtd">
+            <label for="veiculosRecQtd">Veículos Recuperados</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('veiculosRecQtd', -1)">−</button>
+              <input type="number" id="veiculosRecQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('veiculosRecQtd', 1)">+</button>
+            </div>
+          </div>
+          <div class="field-box mod-mandado" data-box-for="mandadoPrisaoQtd">
+            <label for="mandadoPrisaoQtd">Mandado de Prisão</label>
+            <div class="stepper-wide">
+              <button type="button" onclick="stepById('mandadoPrisaoQtd', -1)">−</button>
+              <input type="number" id="mandadoPrisaoQtd" min="0" value="0" oninput="onFieldChange(this)" />
+              <button type="button" onclick="stepById('mandadoPrisaoQtd', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prévia do Boletim -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Resumo para Envio (WhatsApp)</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyCurrentSummary()">Copiar Texto</button>
+        </div>
+        <div class="preview-box" id="previewBox"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-outline" onclick="resetForm()">Limpar Formulário</button>
+          <button type="submit" id="btnSubmit" class="btn btn-success">Enviar para Planilha e Salvar</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Histórico Local -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Histórico Salvo neste Dispositivo (<span id="historyCount">0</span>)</div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Exportar CSV</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearHistory()">Limpar Histórico</button>
+        </div>
+      </div>
+      <div id="historyList">
+        <p style="color:var(--muted); font-size:0.88rem;">Nenhum registro salvo ainda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY_HISTORY = "prod_operacional_local_v1";
+    const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwKsz4arHDi9qyIK5KefdMUDYZcZdumL-hGNBg_vywlqrpGew7jYyYUPQuRHbHt57MwbA/exec";
+
+    let extraFatos = [];
+    let lastSavedText = "";
+
+    function getTodayLocalISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split("T")[0];
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const parts = iso.split("-");
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function stepFato(btn, delta) {
+      const input = btn.parentElement.querySelector("input");
+      const next = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+      input.value = next;
+      onFatoChange(input);
+    }
+
+    function onFatoChange(input) {
+      const val = Math.max(0, parseInt(input.value, 10) || 0);
+      const card = input.closest(".fato-item");
+      if (val > 0) card.classList.add("active");
+      else card.classList.remove("active");
+      updatePreview();
+    }
+
+    function stepById(id, delta, minVal = 0) {
+      const input = document.getElementById(id);
+      const current = parseFloat(input.value) || 0;
+      const next = Math.max(minVal, Math.round((current + delta) * 1000) / 1000);
+      input.value = next;
+      onFieldChange(input);
+    }
+
+    function onFieldChange(input) {
+      const val = parseFloat(input.value) || 0;
+      const box = input.closest(".field-box");
+      if (box) {
+        if (val > 0) box.classList.add("active");
+        else box.classList.remove("active");
+      }
+      updatePreview();
+    }
+
+    function addExtraFato() {
+      const nomeInput = document.getElementById("extraFatoNome");
+      const qtdInput = document.getElementById("extraFatoQtd");
+      const nome = nomeInput.value.trim();
+      const qtd = Math.max(1, parseInt(qtdInput.value, 10) || 1);
+      if (!nome) {
+        showToast("Digite o nome do fato extra.");
+        return;
+      }
+      extraFatos.push({ nome, qtd });
+      nomeInput.value = "";
+      qtdInput.value = "1";
+      renderExtraFatos();
+      updatePreview();
+    }
+
+    function removeExtraFato(idx) {
+      extraFatos.splice(idx, 1);
+      renderExtraFatos();
+      updatePreview();
+    }
+
+    function renderExtraFatos() {
+      const container = document.getElementById("extraFatosList");
+      container.innerHTML = extraFatos.map((item, idx) => `
+        <span class="tag">
+          ${item.nome}: <strong>${item.qtd}</strong>
+          <button type="button" onclick="removeExtraFato(${idx})">×</button>
+        </span>
+      `).join("");
+    }
+
+    function collectFormData() {
+      const dataFato = document.getElementById("dataFato").value;
+      const totalOcorrencias = Math.max(0, parseInt(document.getElementById("totalOcorrenciasQtd").value, 10) || 0);
+      const fatosDetalhados = {};
+      const fatosAtivos = [];
+
+      document.querySelectorAll("#fatosGrid .fato-item").forEach(item => {
+        const nome = item.getAttribute("data-fato");
+        const qtd = Math.max(0, parseInt(item.querySelector("input").value, 10) || 0);
+        fatosDetalhados[nome] = qtd;
+        if (qtd > 0) fatosAtivos.push(`${nome}: ${qtd}`);
+      });
+
+      extraFatos.forEach(ef => {
+        fatosAtivos.push(`${ef.nome}: ${ef.qtd}`);
+      });
+
+      const maconha = parseFloat(document.getElementById("maconhaQtd").value) || 0;
+      const maconhaUn = document.getElementById("maconhaUn").value;
+      const cocaina = parseFloat(document.getElementById("cocainaQtd").value) || 0;
+      const cocainaUn = document.getElementById("cocainaUn").value;
+      const crack = parseFloat(document.getElementById("crackQtd").value) || 0;
+      const crackUn = document.getElementById("crackUn").value;
+      const haxixe = parseFloat(document.getElementById("haxixeQtd").value) || 0;
+      const haxixeUn = document.getElementById("haxixeUn").value;
+      const ecstasy = parseFloat(document.getElementById("ecstasyQtd").value) || 0;
+      const ecstasyUn = document.getElementById("ecstasyUn").value;
+
+      const outrasNome = document.getElementById("outrasDrogasNome").value.trim();
+      const outrasQtd = parseFloat(document.getElementById("outrasDrogasQtd").value) || 0;
+      const outrasUn = document.getElementById("outrasDrogasUn").value;
+
+      const ait = parseInt(document.getElementById("aitQtd").value, 10) || 0;
+      const rrdt = parseInt(document.getElementById("rrdtQtd").value, 10) || 0;
+      const arvc = parseInt(document.getElementById("rvcQtd").value, 10) || 0;
+      const embriaguezRecusa = parseInt(document.getElementById("embriaguezQtd").value, 10) || 0;
+      const semCnh = parseInt(document.getElementById("semCnhQtd").value, 10) || 0;
+      const cnhSuspensa = parseInt(document.getElementById("cnhSuspensaQtd").value, 10) || 0;
+
+      const armas = parseInt(document.getElementById("armasQtd").value, 10) || 0;
+      const municoes = parseInt(document.getElementById("municoesQtd").value, 10) || 0;
+      const veiculosRecuperados = parseInt(document.getElementById("veiculosRecQtd").value, 10) || 0;
+      const mandadoPrisao = parseInt(document.getElementById("mandadoPrisaoQtd").value, 10) || 0;
+
+      return {
+        timestamp: new Date().toLocaleString("pt-BR"),
+        data_fato: formatDateBR(dataFato),
+        data_iso: dataFato,
+        total_ocorrencias: totalOcorrencias,
+        fatos_detalhados: fatosDetalhados,
+        fatos_extras: extraFatos.map(e => `${e.nome} (${e.qtd})`).join("; "),
+        fatos_resumo: fatosAtivos.length ? fatosAtivos.join(" | ") : "Nenhum fato registrado",
+        fatos_lista: fatosAtivos,
+        maconha, maconha_un: maconhaUn,
+        cocaina, cocaina_un: cocainaUn,
+        crack, crack_un: crackUn,
+        haxixe, haxixe_un: haxixeUn,
+        ecstasy, ecstasy_un: ecstasyUn,
+        outras_drogas_nome: outrasNome,
+        outras_drogas_qtd: outrasQtd,
+        outras_drogas_un: outrasUn,
+        ait,
+        rrdt,
+        rvc: arvc,
+        arvc: arvc,
+        embriaguez: embriaguezRecusa,
+        embriaguez_recusa: embriaguezRecusa,
+        sem_cnh: semCnh,
+        cnh_suspensa: cnhSuspensa,
+        armas, municoes, veiculos_recuperados: veiculosRecuperados, mandado_prisao: mandadoPrisao
+      };
+    }
+
+    function buildWhatsAppText(d) {
+      let lines = [];
+      lines.push(`*PRODUTIVIDADE OPERACIONAL - ${d.data_fato}*`);
+      lines.push(`*Total de ocorrências atendidas:* ${d.total_ocorrencias}`);
+      lines.push("");
+      lines.push("*FATOS REGISTRADOS:*");
+      if (d.fatos_lista.length > 0) {
+        d.fatos_lista.forEach(f => lines.push(`• ${f}`));
+      } else {
+        lines.push("• Nenhum fato registrado");
+      }
+
+      const drogas = [];
+      if (d.maconha > 0) drogas.push(`• Maconha: ${d.maconha} ${d.maconha_un}`);
+      if (d.cocaina > 0) drogas.push(`• Cocaína: ${d.cocaina} ${d.cocaina_un}`);
+      if (d.crack > 0) drogas.push(`• Crack: ${d.crack} ${d.crack_un}`);
+      if (d.haxixe > 0) drogas.push(`• Haxixe: ${d.haxixe} ${d.haxixe_un}`);
+      if (d.ecstasy > 0) drogas.push(`• Ecstasy: ${d.ecstasy} ${d.ecstasy_un}`);
+      if (d.outras_drogas_qtd > 0) {
+        const label = d.outras_drogas_nome || "Outras drogas";
+        drogas.push(`• ${label}: ${d.outras_drogas_qtd} ${d.outras_drogas_un}`);
+      }
+
+      lines.push("");
+      lines.push("*DROGAS APREENDIDAS:*");
+      lines.push(drogas.length ? drogas.join("\n") : "• Nenhuma apreensão");
+
+      lines.push("");
+      lines.push("*TRÂNSITO:*");
+      lines.push(`• AIT: ${d.ait}`);
+      lines.push(`• RRDT: ${d.rrdt}`);
+      lines.push(`• ARVC: ${d.arvc}`);
+      lines.push(`• Embriaguez/Recusa: ${d.embriaguez_recusa}`);
+      lines.push(`• Condutor sem Habilitação: ${d.sem_cnh}`);
+      lines.push(`• CNH Suspensa/Cassada: ${d.cnh_suspensa}`);
+
+      lines.push("");
+      lines.push("*ARMAMENTO / PRISÕES / RECUPERAÇÕES:*");
+      lines.push(`• Armas: ${d.armas}`);
+      lines.push(`• Munições: ${d.municoes}`);
+      lines.push(`• Veículos Recuperados: ${d.veiculos_recuperados}`);
+      lines.push(`• Mandado de Prisão: ${d.mandado_prisao}`);
+
+      return lines.join("\n");
+    }
+
+    function updatePreview() {
+      const data = collectFormData();
+      document.getElementById("previewBox").textContent = buildWhatsAppText(data);
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "-9999px";
+      textArea.setAttribute("readonly", "");
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      textArea.setSelectionRange(0, textArea.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textArea);
+      if (ok) {
+        showToast(successMsg);
+      } else {
+        showToast("Não foi possível copiar automaticamente. Selecione o texto manualmente.");
+      }
+    }
+
+    function copyTextToClipboard(text, successMsg = "Resumo copiado!") {
+      if (!text) {
+        showToast("Nenhum texto para copiar.");
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopyText(text, successMsg));
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function copyCurrentSummary() {
+      const txt = document.getElementById("previewBox").textContent;
+      copyTextToClipboard(txt, "Resumo copiado!");
+    }
+
+    function copySavedSummary() {
+      copyTextToClipboard(lastSavedText, "Resumo copiado!");
+    }
+
+    function resetForm() {
+      document.getElementById("dataFato").value = getTodayLocalISO();
+      document.querySelectorAll("#fatosGrid .fato-item").forEach(item => {
+        item.querySelector("input").value = "0";
+        item.classList.remove("active");
+      });
+      extraFatos = [];
+      renderExtraFatos();
+      document.getElementById("extraFatoNome").value = "";
+      document.getElementById("extraFatoQtd").value = "1";
+
+      ["totalOcorrenciasQtd", "maconhaQtd", "cocainaQtd", "crackQtd", "haxixeQtd", "ecstasyQtd", "outrasDrogasQtd",
+       "aitQtd", "rrdtQtd", "rvcQtd", "embriaguezQtd", "semCnhQtd", "cnhSuspensaQtd",
+       "armasQtd", "municoesQtd", "veiculosRecQtd", "mandadoPrisaoQtd"].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = "0";
+        const box = el.closest(".field-box");
+        if (box) box.classList.remove("active");
+      });
+      document.getElementById("outrasDrogasNome").value = "";
+      updatePreview();
+    }
+
+    function showNewForm() {
+      resetForm();
+      document.getElementById("savedScreen").style.display = "none";
+      document.getElementById("prodForm").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function sendToGoogleSheets(record) {
+      await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(record)
+      });
+    }
+
+    async function handleSave(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Enviando para planilha...";
+
+      const record = collectFormData();
+      lastSavedText = buildWhatsAppText(record);
+
+      let enviadoPlanilha = false;
+      try {
+        await sendToGoogleSheets(record);
+        enviadoPlanilha = true;
+      } catch (err) {
+        console.error("Erro ao enviar para o Google Planilhas:", err);
+      }
+
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+      history.unshift(record);
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+      renderHistory();
+
+      resetForm();
+      btn.disabled = false;
+      btn.textContent = originalText;
+
+      const savedTitle = document.getElementById("savedTitle");
+      const savedDesc = document.getElementById("savedDesc");
+      if (enviadoPlanilha) {
+        savedTitle.textContent = "Registro Enviado para a Planilha!";
+        savedDesc.textContent = "Os dados foram enviados para o Google Planilhas e salvos no histórico deste dispositivo.";
+      } else {
+        savedTitle.textContent = "Salvo Localmente (Sem Conexão com a Planilha)";
+        savedDesc.textContent = "Não foi possível conectar ao Google Planilhas agora, mas o registro ficou salvo no histórico deste navegador.";
+      }
+
+      document.getElementById("prodForm").style.display = "none";
+      document.getElementById("savedSummaryText").textContent = lastSavedText;
+      document.getElementById("savedScreen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+      document.getElementById("historyCount").textContent = history.length;
+      const container = document.getElementById("historyList");
+      if (!history.length) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Nenhum registro salvo ainda.</p>`;
+        return;
+      }
+
+      container.innerHTML = history.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <div class="history-meta">
+              <strong>Data: ${item.data_fato}</strong> • Registrado em ${item.timestamp}
+            </div>
+            <div class="history-summary">
+              Total ocorrências: ${item.total_ocorrencias || 0} | ${item.fatos_resumo} | AIT: ${item.ait}, RRDT: ${item.rrdt}, ARVC: ${item.arvc ?? item.rvc ?? 0}, Armas: ${item.armas}, Veíc. Rec.: ${item.veiculos_recuperados}, Mandados: ${item.mandado_prisao}
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyHistoryItem(${idx})">Copiar</button>
+        </div>
+      `).join("");
+    }
+
+    function copyHistoryItem(idx) {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+      if (history[idx]) {
+        copyTextToClipboard(buildWhatsAppText(history[idx]), "Boletim copiado!");
+      }
+    }
+
+    function clearHistory() {
+      if (confirm("Deseja apagar o histórico salvo localmente neste navegador?")) {
+        localStorage.removeItem(STORAGE_KEY_HISTORY);
+        renderHistory();
+        showToast("Histórico local limpo.");
+      }
+    }
+
+    function exportCSV() {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+      if (!history.length) {
+        showToast("Nenhum registro para exportar.");
+        return;
+      }
+      const headers = [
+        "Data Registro", "Data Fato", "Total Ocorrencias Atendidas", "Fatos Resumo",
+        "Maconha", "Unid Maconha", "Cocaina", "Unid Cocaina",
+        "Crack", "Unid Crack", "Haxixe", "Unid Haxixe", "Ecstasy", "Unid Ecstasy",
+        "Outras Drogas", "Qtd Outras", "Unid Outras",
+        "AIT", "RRDT", "ARVC", "Embriaguez/Recusa", "Sem CNH", "CNH Suspensa/Cassada",
+        "Armas", "Municoes", "Veiculos Recuperados", "Mandado Prisao"
+      ];
+      const rows = history.map(r => [
+        r.timestamp, r.data_fato, r.total_ocorrencias || 0, `"${(r.fatos_resumo || "").replace(/"/g, '""')}"`,
+        r.maconha, r.maconha_un, r.cocaina, r.cocaina_un,
+        r.crack, r.crack_un, r.haxixe, r.haxixe_un, r.ecstasy || 0, r.ecstasy_un || "comp.",
+        `"${(r.outras_drogas_nome || "").replace(/"/g, '""')}"`, r.outras_drogas_qtd, r.outras_drogas_un,
+        r.ait, r.rrdt, r.arvc ?? r.rvc ?? 0, r.embriaguez_recusa ?? r.embriaguez ?? 0, r.sem_cnh, r.cnh_suspensa,
+        r.armas, r.municoes, r.veiculos_recuperados, r.mandado_prisao
+      ].join(";"));
+
+      const csvContent = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `produtividade_${getTodayLocalISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Inicialização
+    (function init() {
+      document.getElementById("dataFato").value = getTodayLocalISO();
+      updatePreview();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
